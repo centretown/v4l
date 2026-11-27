@@ -20,7 +20,10 @@
 // Package v4l is a facade to the Video4Linux video capture interface.
 package v4l
 
-import "syscall"
+import (
+	"log"
+	"syscall"
+)
 
 // Control IDs. Devices may have other controls than these, including custom
 // (driver specific) ones.
@@ -276,7 +279,8 @@ func (d *Device) TurnOn() error {
 	f.fmt.colorspace = v4l_colorspaceDefault
 	f.fmt.priv = 0
 	if err := ioctl_sFmt_pix(d.fd, &f); err != nil {
-		return err
+		log.Printf("ioctl_sFmt_pix: %v\n", err)
+		// return err
 	}
 
 	// Reset cropping.
